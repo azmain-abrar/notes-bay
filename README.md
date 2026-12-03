@@ -30,7 +30,7 @@ Students can explore notes, search by subject or semester, upload note links, an
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/NotesBay.git
+git clone https://github.com/azmain-abrar/notes-bay
 ```
 
 ### 2. Open the project folder
