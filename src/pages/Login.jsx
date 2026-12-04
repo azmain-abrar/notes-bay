@@ -1,32 +1,65 @@
+
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { GraduationCap, Lock, Mail } from "lucide-react";
-import { loginUser, loginWithGoogle } from "../firebase/auth";
+
+import {
+  loginUser,
+  registerUser,
+  loginWithGoogle,
+} from "../firebase/auth";
+
 import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isRegister, setIsRegister] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
 
   if (authLoading) {
-    return <div className="flex min-h-screen items-center justify-center bg-slate-100">Loading...</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-100">
+        Loading...
+      </div>
+    );
   }
+
   if (user) return <Navigate to="/dashboard" replace />;
 
-  async function handleEmailLogin(event) {
+  async function handleEmailAuth(event) {
     event.preventDefault();
+
     setLoading(true);
     setError("");
+
     try {
-      await loginUser(email.trim(), password);
+      if (isRegister) {
+        await registerUser(email.trim(), password);
+      } else {
+        await loginUser(email.trim(), password);
+      }
+
       navigate("/dashboard", { replace: true });
     } catch (err) {
-      console.error("Email login failed:", err);
-      setError("Could not sign in. Check your email and password.");
+      console.error("Authentication failed:", err);
+
+      const messages = {
+        "auth/email-already-in-use": "This email is already registered.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Password must contain at least 6 characters.",
+        "auth/invalid-credential": "Incorrect email or password.",
+        "auth/network-request-failed": "Network error. Please try again.",
+        "auth/operation-not-allowed": "Email/Password sign-in is not enabled.",
+      };
+
+      setError(
+        messages[err.code] || "Something went wrong. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -35,6 +68,7 @@ export default function Login() {
   async function handleGoogleLogin() {
     setLoading(true);
     setError("");
+
     try {
       await loginWithGoogle();
       navigate("/dashboard", { replace: true });
@@ -49,6 +83,7 @@ export default function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10">
       <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl md:grid-cols-2">
+
         <section className="hidden flex-col justify-between bg-slate-900 p-12 text-white md:flex">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-indigo-600 p-3">
@@ -56,38 +91,61 @@ export default function Login() {
             </div>
             <span className="text-2xl font-bold">NotesBay</span>
           </div>
+
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-indigo-300">
               Your Learning Space
             </p>
+
             <h1 className="mt-4 text-4xl font-bold leading-tight">
               Your learning journey starts here.
             </h1>
+
             <p className="mt-5 max-w-sm leading-7 text-slate-400">
-              Explore study materials, share useful notes and keep your learning resources organized.
+              Explore study materials, share useful notes and keep your
+              learning resources organized.
             </p>
           </div>
-          <p className="text-sm text-slate-500">Learn. Share. Grow.</p>
+
+          <p className="text-sm text-slate-500">
+            Learn. Share. Grow.
+          </p>
         </section>
 
         <section className="p-8 sm:p-12">
+
           <div className="mb-8 flex items-center gap-3 md:hidden">
             <div className="rounded-xl bg-indigo-600 p-3 text-white">
               <GraduationCap size={27} />
             </div>
-            <span className="text-2xl font-bold text-slate-900">NotesBay</span>
+            <span className="text-2xl font-bold text-slate-900">
+              NotesBay
+            </span>
           </div>
 
-          <h2 className="text-3xl font-bold text-slate-900">Welcome back!</h2>
-          <p className="mt-2 text-slate-500">Sign in to continue to your account.</p>
+          <h2 className="text-3xl font-bold text-slate-900">
+            {isRegister ? "Create Account" : "Welcome back!"}
+          </h2>
 
-          <form onSubmit={handleEmailLogin} className="mt-8 space-y-5">
+          <p className="mt-2 text-slate-500">
+            {isRegister
+              ? "Create your NotesBay account to get started."
+              : "Sign in to continue to your account."}
+          </p>
+
+          <form onSubmit={handleEmailAuth} className="mt-8 space-y-5">
+
             <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-semibold text-slate-700">
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm font-semibold text-slate-700"
+              >
                 Email Address
               </label>
+
               <div className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-50">
                 <Mail size={19} className="text-slate-400" />
+
                 <input
                   id="email"
                   type="email"
@@ -102,38 +160,73 @@ export default function Login() {
             </div>
 
             <div>
-              <label htmlFor="password" className="mb-2 block text-sm font-semibold text-slate-700">
+              <label
+                htmlFor="password"
+                className="mb-2 block text-sm font-semibold text-slate-700"
+              >
                 Password
               </label>
+
               <div className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-50">
                 <Lock size={19} className="text-slate-400" />
+
                 <input
                   id="password"
                   type="password"
-                  autoComplete="current-password"
+                  autoComplete={
+                    isRegister ? "new-password" : "current-password"
+                  }
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter your password"
+                  minLength={6}
                   required
                   className="w-full bg-transparent py-3.5 text-slate-800 outline-none"
                 />
               </div>
             </div>
 
-            {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+            {error && (
+              <p role="alert" className="text-sm text-red-600">
+                {error}
+              </p>
+            )}
 
             <button
               type="submit"
               disabled={loading}
               className="w-full rounded-xl bg-indigo-600 py-3.5 font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading ? "Signing in..." : "Sign In"}
+              {loading
+                ? "Please wait..."
+                : isRegister
+                  ? "Create Account"
+                  : "Sign In"}
             </button>
           </form>
 
+          <p className="mt-5 text-center text-sm text-slate-600">
+            {isRegister
+              ? "Already have an account?"
+              : "Don't have an account?"}
+
+            <button
+              type="button"
+              onClick={() => {
+                setIsRegister(!isRegister);
+                setError("");
+              }}
+              className="ml-2 font-semibold text-indigo-600 hover:text-indigo-800"
+            >
+              {isRegister ? "Sign In" : "Create Account"}
+            </button>
+          </p>
+
           <div className="my-7 flex items-center gap-4">
             <div className="h-px flex-1 bg-slate-200" />
-            <span className="text-xs font-medium text-slate-400">OR CONTINUE WITH</span>
+            <span className="text-xs font-medium text-slate-400">
+              OR CONTINUE WITH
+            </span>
             <div className="h-px flex-1 bg-slate-200" />
           </div>
 
@@ -147,7 +240,10 @@ export default function Login() {
             Continue with Google
           </button>
 
-        
+          <p className="mt-8 text-center text-xs text-slate-400">
+            Secure authentication powered by Firebase.
+          </p>
+
         </section>
       </div>
     </div>
