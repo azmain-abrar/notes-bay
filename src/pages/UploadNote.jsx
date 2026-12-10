@@ -78,8 +78,8 @@ export default function UploadNote() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="subject" className="mb-2 block text-sm font-semibold text-[#26406b]">Subject</label>
-            <input id="subject" name="subject" value={form.subject} onChange={handleChange} placeholder="Enter subject name" required className={inputClass} />
+            <label htmlFor="Course" className="mb-2 block text-sm font-semibold text-[#26406b]">Course</label>
+            <input id="Course" name="subject" value={form.Course} onChange={handleChange} placeholder="Enter Course name" required className={inputClass} />
           </div>
           <div>
             <label htmlFor="department" className="mb-2 block text-sm font-semibold text-[#26406b]">Department</label>
