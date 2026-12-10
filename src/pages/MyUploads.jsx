@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ExternalLink, FileText, Trash2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ExternalLink, FileText, Pencil, Trash2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { getMyNotes, removeNote } from "../services/notes";
 
@@ -67,9 +68,14 @@ export default function MyUploads() {
                 <a href={note.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-[#1f4f94] hover:underline">
                   View PDF <ExternalLink size={15} />
                 </a>
-                <button type="button" onClick={() => handleDelete(note.id)} className="inline-flex items-center gap-2 text-sm font-semibold text-[#1f4f94] hover:text-[#12356b]">
+                <div className="flex items-center gap-4">
+                  <Link to={`/edit/${note.id}`} className="inline-flex items-center gap-2 text-sm font-semibold text-[#1f4f94] hover:text-[#12356b]">
+                    <Pencil size={16} /> Edit
+                  </Link>
+                  <button type="button" onClick={() => handleDelete(note.id)} className="inline-flex items-center gap-2 text-sm font-semibold text-[#1f4f94] hover:text-[#12356b]">
                   <Trash2 size={16} /> Delete
                 </button>
+                </div>
               </div>
             </article>
           ))}

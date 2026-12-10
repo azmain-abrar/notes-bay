@@ -9,7 +9,8 @@ import {
   where,
   serverTimestamp,
   getDoc,
-  runTransaction
+  runTransaction,
+  updateDoc
 } from "firebase/firestore";
 
 import { db } from "../firebase/firebase.config";
@@ -45,6 +46,20 @@ export async function getMyNotes(uid) {
     id: item.id,
     ...item.data()
   }));
+}
+
+// Get one note by id (returns null if it does not exist)
+export async function getNote(id) {
+  const snapshot = await getDoc(doc(db, "notes", id));
+  return snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null;
+}
+
+// Edit a note's details (only the uploader is allowed by firestore.rules)
+export async function updateNote(id, fields) {
+  return updateDoc(doc(db, "notes", id), {
+    ...fields,
+    updatedAt: serverTimestamp()
+  });
 }
 
 // Delete a note

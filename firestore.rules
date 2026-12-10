@@ -19,6 +19,17 @@ service cloud.firestore {
         && request.resource.data.ratingCount >= 0
         && request.resource.data.ratingTotal <= request.resource.data.ratingCount * 5;
 
+      // The uploader can edit only the descriptive fields of their own note.
+      // uploaderId and the rating totals cannot be changed through this rule.
+      allow update: if request.auth != null
+        && resource.data.uploaderId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['title', 'subject', 'department', 'semester', 'description', 'pdfUrl', 'updatedAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.pdfUrl is string
+        && request.resource.data.pdfUrl.matches('https://.+');
+
       // Only the uploader can delete their own note.
       allow delete: if request.auth != null
         && resource.data.uploaderId == request.auth.uid;

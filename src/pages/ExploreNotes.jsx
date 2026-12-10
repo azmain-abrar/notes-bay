@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { ExternalLink, FileText, Search, Star, Trash2, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ExternalLink, FileText, Pencil, Search, Star, Trash2, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { getAllNotes, getUserRatings, rateNote, removeNote, removeRating } from "../services/notes";
 
@@ -49,19 +50,35 @@ export default function ExploreNotes() {
       (!department || note.department === department);
   });
 
+  // Update a note's rating instantly in the UI, then sync with Firebase in the background.
+  // If Firebase rejects it, the previous values are restored.
+  function applyRatingLocally(noteId, newRating, ratingTotal, ratingCount) {
+    setUserRatings((current) => ({ ...current, [noteId]: newRating }));
+    setNotes((current) => current.map((item) => item.id === noteId
+      ? { ...item, ratingTotal, ratingCount }
+      : item));
+  }
+
   async function handleRating(note, rating) {
-    if (!user?.uid || ratingInProgress) return;
+    if (!user?.uid || ratingInProgress === note.id) return;
+    const previous = Number(userRatings[note.id] || 0);
+    if (previous === rating) return;
+
+    const oldTotal = Number(note.ratingTotal || 0);
+    const oldCount = Number(note.ratingCount || 0);
+
     setRatingInProgress(note.id);
     setMessage("");
+    // Optimistic update: stars and average change immediately.
+    applyRatingLocally(note.id, rating, oldTotal - previous + rating, oldCount + (previous ? 0 : 1));
+
     try {
       const result = await rateNote(user.uid, note.id, rating);
-      setUserRatings((current) => ({ ...current, [note.id]: rating }));
-      setNotes((current) => current.map((item) => item.id === note.id
-        ? { ...item, ratingTotal: result.ratingTotal, ratingCount: result.ratingCount }
-        : item));
+      applyRatingLocally(note.id, rating, result.ratingTotal, result.ratingCount);
       setMessage("Your rating has been saved.");
     } catch (error) {
       console.error("Rating save failed:", error);
+      applyRatingLocally(note.id, previous, oldTotal, oldCount);
       if (error?.code === "permission-denied") {
         setMessage("Firebase blocked this rating. Publish the project's firestore.rules in Firebase Console, then try again.");
       } else if (error?.code === "unauthenticated") {
@@ -75,18 +92,23 @@ export default function ExploreNotes() {
   }
 
   async function handleRemoveRating(note) {
-    if (!user?.uid || ratingInProgress || !userRatings[note.id]) return;
+    const previous = Number(userRatings[note.id] || 0);
+    if (!user?.uid || ratingInProgress === note.id || !previous) return;
+
+    const oldTotal = Number(note.ratingTotal || 0);
+    const oldCount = Number(note.ratingCount || 0);
+
     setRatingInProgress(note.id);
     setMessage("");
+    applyRatingLocally(note.id, 0, Math.max(0, oldTotal - previous), Math.max(0, oldCount - 1));
+
     try {
       const result = await removeRating(user.uid, note.id);
-      setUserRatings((current) => ({ ...current, [note.id]: 0 }));
-      setNotes((current) => current.map((item) => item.id === note.id
-        ? { ...item, ratingTotal: result.ratingTotal, ratingCount: result.ratingCount }
-        : item));
+      applyRatingLocally(note.id, 0, result.ratingTotal, result.ratingCount);
       setMessage("Your rating has been removed.");
     } catch (error) {
       console.error("Rating remove failed:", error);
+      applyRatingLocally(note.id, previous, oldTotal, oldCount);
       if (error?.code === "permission-denied") {
         setMessage("Firebase blocked this action. Publish the latest firestore.rules in Firebase Console, then try again.");
       } else {
@@ -176,7 +198,6 @@ export default function ExploreNotes() {
                         key={rating}
                         type="button"
                         onClick={() => handleRating(note, rating)}
-                        disabled={ratingInProgress === note.id}
                         aria-label={`${rating} star${rating === 1 ? "" : "s"}`}
                         aria-pressed={userRatings[note.id] === rating}
                         className="rounded-md p-1 text-[#1f4f94] transition hover:bg-[#e7eef9] disabled:cursor-wait disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1f4f94]"
@@ -192,7 +213,6 @@ export default function ExploreNotes() {
                     <button
                       type="button"
                       onClick={() => handleRemoveRating(note)}
-                      disabled={ratingInProgress === note.id}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#1f4f94] hover:text-[#12356b] disabled:cursor-wait disabled:opacity-50"
                     >
                       <X size={13} /> Remove rating
@@ -205,6 +225,11 @@ export default function ExploreNotes() {
                 <a href={note.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#1a3a6b] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#12294f]">
                   View PDF <ExternalLink size={15} />
                 </a>
+                {user?.uid && note.uploaderId === user.uid && (
+                  <Link to={`/edit/${note.id}`} className="inline-flex items-center gap-2 rounded-lg border border-[#b9c6da] px-4 py-2.5 text-sm font-semibold text-[#1f4f94] hover:bg-[#e7eef9]">
+                    <Pencil size={15} /> Edit
+                  </Link>
+                )}
                 {user?.uid && note.uploaderId === user.uid && (
                   <button type="button" onClick={() => handleDeleteNote(note)} className="inline-flex items-center gap-2 rounded-lg border border-[#b9c6da] px-4 py-2.5 text-sm font-semibold text-[#1f4f94] hover:bg-[#e7eef9]">
                     <Trash2 size={15} /> Delete

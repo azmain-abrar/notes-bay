@@ -5,6 +5,7 @@ import Dashboard from "./pages/Dashboard";
 import ExploreNotes from "./pages/ExploreNotes";
 import UploadNote from "./pages/UploadNote";
 import MyUploads from "./pages/MyUploads";
+import EditNote from "./pages/EditNote";
 import Profile from "./pages/Profile";
 
 import Navbar from "./components/Navbar";
@@ -35,6 +36,7 @@ function App() {
 
       {/* These pages remain available by URL, but are not shown in the sidebar. */}
       <Route path="/my-uploads" element={<PrivateLayout><MyUploads /></PrivateLayout>} />
+      <Route path="/edit/:noteId" element={<PrivateLayout><EditNote /></PrivateLayout>} />
       <Route path="/profile" element={<PrivateLayout><Profile /></PrivateLayout>} />
 
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
