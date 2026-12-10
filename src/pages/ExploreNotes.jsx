@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { ExternalLink, FileText, Search, Star } from "lucide-react";
+import { ExternalLink, FileText, Search, Star, Trash2, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import { getAllNotes, getUserRatings, rateNote } from "../services/notes";
+import { getAllNotes, getUserRatings, rateNote, removeNote, removeRating } from "../services/notes";
 
 export default function ExploreNotes() {
   const { user } = useAuth();
@@ -71,6 +71,43 @@ export default function ExploreNotes() {
       }
     } finally {
       setRatingInProgress("");
+    }
+  }
+
+  async function handleRemoveRating(note) {
+    if (!user?.uid || ratingInProgress || !userRatings[note.id]) return;
+    setRatingInProgress(note.id);
+    setMessage("");
+    try {
+      const result = await removeRating(user.uid, note.id);
+      setUserRatings((current) => ({ ...current, [note.id]: 0 }));
+      setNotes((current) => current.map((item) => item.id === note.id
+        ? { ...item, ratingTotal: result.ratingTotal, ratingCount: result.ratingCount }
+        : item));
+      setMessage("Your rating has been removed.");
+    } catch (error) {
+      console.error("Rating remove failed:", error);
+      if (error?.code === "permission-denied") {
+        setMessage("Firebase blocked this action. Publish the latest firestore.rules in Firebase Console, then try again.");
+      } else {
+        setMessage(`Could not remove your rating${error?.code ? ` (${error.code})` : ""}. Please try again.`);
+      }
+    } finally {
+      setRatingInProgress("");
+    }
+  }
+
+  async function handleDeleteNote(note) {
+    // Only the uploader may delete (also enforced by firestore.rules).
+    if (!user?.uid || note.uploaderId !== user.uid) return;
+    if (!window.confirm("Delete this note? This cannot be undone.")) return;
+    try {
+      await removeNote(note.id);
+      setNotes((current) => current.filter((item) => item.id !== note.id));
+      setMessage("Note deleted.");
+    } catch (error) {
+      console.error("Note delete failed:", error);
+      setMessage("Could not delete this note.");
     }
   }
 
@@ -149,13 +186,30 @@ export default function ExploreNotes() {
                     );
                   })}
                 </div>
-                <p className="mt-1 text-xs text-[#7899bf]">{userRatings[note.id] ? `Your rating: ${userRatings[note.id]} / 5` : "Choose 1–5 stars"}</p>
+                <div className="mt-1 flex items-center justify-between gap-2">
+                  <p className="text-xs text-[#7899bf]">{userRatings[note.id] ? `Your rating: ${userRatings[note.id]} / 5` : "Choose 1–5 stars"}</p>
+                  {userRatings[note.id] > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveRating(note)}
+                      disabled={ratingInProgress === note.id}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#9bc8ff] hover:text-[#bddaff] disabled:cursor-wait disabled:opacity-50"
+                    >
+                      <X size={13} /> Remove rating
+                    </button>
+                  )}
+                </div>
               </div>
               {note.description && <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#aec7e5]">{note.description}</p>}
               <div className="mt-auto flex flex-wrap gap-3 pt-6">
                 <a href={note.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#24558a] px-4 py-2.5 text-sm font-semibold text-[#dceaff] hover:bg-[#1d4775]">
                   View PDF <ExternalLink size={15} />
                 </a>
+                {user?.uid && note.uploaderId === user.uid && (
+                  <button type="button" onClick={() => handleDeleteNote(note)} className="inline-flex items-center gap-2 rounded-lg border border-[#315477] px-4 py-2.5 text-sm font-semibold text-[#9bc8ff] hover:bg-[#17385e]">
+                    <Trash2 size={15} /> Delete
+                  </button>
+                )}
               </div>
             </article>
           ))}

@@ -37,7 +37,9 @@ service cloud.firestore {
           && request.resource.data.value >= 1
           && request.resource.data.value <= 5;
 
-        allow delete: if false;
+        // Each signed-in user can remove only their own rating.
+        allow delete: if request.auth != null
+          && request.auth.uid == userId;
       }
     }
   }

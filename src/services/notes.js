@@ -83,6 +83,32 @@ export async function rateNote(uid, noteId, rating) {
   });
 }
 
+// Remove the current user's own rating and update the note's aggregate in one transaction.
+export async function removeRating(uid, noteId) {
+  const noteRef = doc(db, "notes", noteId);
+  const ratingRef = doc(db, "notes", noteId, "ratings", uid);
+
+  return runTransaction(db, async (transaction) => {
+    const [noteSnapshot, ratingSnapshot] = await Promise.all([
+      transaction.get(noteRef),
+      transaction.get(ratingRef)
+    ]);
+
+    if (!noteSnapshot.exists()) throw new Error("This note no longer exists.");
+    if (!ratingSnapshot.exists()) throw new Error("You have not rated this note.");
+
+    const noteData = noteSnapshot.data();
+    const previousRating = Number(ratingSnapshot.data().value || 0);
+    const nextTotal = Math.max(0, Number(noteData.ratingTotal || 0) - previousRating);
+    const nextCount = Math.max(0, Number(noteData.ratingCount || 0) - 1);
+
+    transaction.delete(ratingRef);
+    transaction.update(noteRef, { ratingTotal: nextTotal, ratingCount: nextCount });
+
+    return { ratingTotal: nextTotal, ratingCount: nextCount };
+  });
+}
+
 // Get the current user's ratings for the notes currently displayed.
 export async function getUserRatings(uid, noteIds) {
   const entries = await Promise.all(noteIds.map(async (noteId) => {
