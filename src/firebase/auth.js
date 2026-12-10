@@ -3,6 +3,7 @@ import {
   GoogleAuthProvider,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   signInWithPopup,
   signOut,
 } from "firebase/auth";
@@ -21,6 +22,10 @@ export function registerUser(email, password) {
 
 export function loginWithGoogle() {
   return signInWithPopup(auth, googleProvider);
+}
+
+export function resetPassword(email) {
+  return sendPasswordResetEmail(auth, email);
 }
 
 export function logoutUser() {

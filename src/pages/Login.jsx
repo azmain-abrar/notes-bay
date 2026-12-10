@@ -7,6 +7,7 @@ import {
   loginUser,
   registerUser,
   loginWithGoogle,
+  resetPassword,
 } from "../firebase/auth";
 
 import { useAuth } from "../context/AuthContext";
@@ -16,6 +17,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [isRegister, setIsRegister] = useState(false);
   const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
   const [loading, setLoading] = useState(false);
 
   const { user, loading: authLoading } = useAuth();
@@ -31,11 +33,41 @@ export default function Login() {
 
   if (user) return <Navigate to="/dashboard" replace />;
 
+  async function handleForgotPassword() {
+    const cleanEmail = email.trim();
+    setError("");
+    setInfo("");
+
+    if (!cleanEmail) {
+      setError("Enter your email address above, then click Forgot password.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await resetPassword(cleanEmail);
+      setInfo(
+        `If an account exists for ${cleanEmail}, a password reset link has been sent. Check your inbox and spam folder.`
+      );
+    } catch (err) {
+      console.error("Password reset failed:", err);
+      const messages = {
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/too-many-requests": "Too many attempts. Please wait a few minutes and try again.",
+        "auth/network-request-failed": "Network error. Please try again.",
+      };
+      setError(messages[err.code] || "Could not send the reset email. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function handleEmailAuth(event) {
     event.preventDefault();
 
     setLoading(true);
     setError("");
+    setInfo("");
 
     try {
       if (isRegister) {
@@ -184,7 +216,26 @@ export default function Login() {
                   className="auth-input w-full bg-transparent py-3.5 text-[#1d3257] outline-none"
                 />
               </div>
+
+              {!isRegister && (
+                <div className="mt-2 text-right">
+                  <button
+                    type="button"
+                    onClick={handleForgotPassword}
+                    disabled={loading}
+                    className="text-sm font-semibold text-[#1f4f94] hover:text-[#12356b] disabled:opacity-60"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+              )}
             </div>
+
+            {info && (
+              <p role="status" className="rounded-xl bg-[#e7eef9] px-4 py-3 text-sm text-[#1d3257]">
+                {info}
+              </p>
+            )}
 
             {error && (
               <p role="alert" className="text-sm text-[#1f4f94]">
@@ -215,6 +266,7 @@ export default function Login() {
               onClick={() => {
                 setIsRegister(!isRegister);
                 setError("");
+                setInfo("");
               }}
               className="ml-2 font-semibold text-[#1f4f94] hover:text-[#12356b]"
             >
