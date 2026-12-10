@@ -6,11 +6,13 @@ import {
   FileText,
   FolderOpen,
   GraduationCap,
+  Pencil,
   Search,
+  Trash2,
   Upload,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import { getAllNotes, getMyNotes } from "../services/notes";
+import { getAllNotes, getMyNotes, removeNote } from "../services/notes";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -18,6 +20,7 @@ export default function Dashboard() {
   const [myUploads, setMyUploads] = useState(0);
   const [recentNotes, setRecentNotes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -40,6 +43,20 @@ export default function Dashboard() {
     if (user) loadDashboard();
     return () => { active = false; };
   }, [user]);
+
+  async function handleDelete(note) {
+    if (!window.confirm("Delete this note? This cannot be undone.")) return;
+    try {
+      await removeNote(note.id);
+      setRecentNotes((current) => current.filter((item) => item.id !== note.id));
+      setTotalNotes((count) => Math.max(0, count - 1));
+      setMyUploads((count) => Math.max(0, count - 1));
+      setMessage("Note deleted.");
+    } catch (error) {
+      console.error("Note delete failed:", error);
+      setMessage("Could not delete this note.");
+    }
+  }
 
   const firstName = user?.displayName?.split(" ")[0] || "Student";
   const actions = [
@@ -122,6 +139,7 @@ export default function Dashboard() {
           </Link>
         </div>
 
+        {message && <p role="status" className="mb-3 rounded-xl bg-[#e7eef9] px-4 py-3 text-sm text-[#12356b]">{message}</p>}
         <div className="overflow-hidden rounded-2xl border border-[#d5ddea] bg-[#ffffff] shadow-sm">
           {loading ? (
             <p className="p-6 text-sm text-[#4b5f80]">Loading notes...</p>
@@ -145,7 +163,19 @@ export default function Dashboard() {
                       <p className="mt-1 text-sm text-[#4b5f80]">{note.subject} · Semester {note.semester}</p>
                     </div>
                   </div>
-                  <Link to="/explore" className="shrink-0 text-sm font-semibold text-[#1f4f94] hover:underline">View</Link>
+                  <div className="flex shrink-0 items-center gap-4">
+                    <Link to="/explore" className="text-sm font-semibold text-[#1f4f94] hover:underline">View</Link>
+                    {note.uploaderId === user?.uid && (
+                      <>
+                        <Link to={`/edit/${note.id}`} className="inline-flex items-center gap-1 text-sm font-semibold text-[#1f4f94] hover:underline">
+                          <Pencil size={14} /> Edit
+                        </Link>
+                        <button type="button" onClick={() => handleDelete(note)} className="inline-flex items-center gap-1 text-sm font-semibold text-[#1f4f94] hover:underline">
+                          <Trash2 size={14} /> Delete
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

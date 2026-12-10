@@ -28,8 +28,9 @@ SIDEBAR:
 - Dashboard
 - Explore Notes
 - Upload Notes
+- My Uploads (edit or delete your own notes)
 - Logout
-My Uploads, Bookmarks and Profile pages still exist as routes, but are not displayed in the sidebar.
+Bookmarks and Profile pages still exist as routes, but are not displayed in the sidebar.
 
 FIRESTORE STAR-RATING SETUP
 ---------------------------

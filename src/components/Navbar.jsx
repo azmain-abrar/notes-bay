@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   BookOpen,
+  FolderOpen,
   GraduationCap,
   LayoutDashboard,
   LogOut,
@@ -15,6 +16,7 @@ const menuItems = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { name: "Explore Notes", path: "/explore", icon: BookOpen },
   { name: "Upload Notes", path: "/upload", icon: Upload },
+  { name: "My Uploads", path: "/my-uploads", icon: FolderOpen },
 ];
 
 export default function Navbar() {
