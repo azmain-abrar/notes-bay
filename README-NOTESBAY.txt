@@ -30,3 +30,20 @@ SIDEBAR:
 - Upload Notes
 - Logout
 My Uploads, Bookmarks and Profile pages still exist as routes, but are not displayed in the sidebar.
+
+FIRESTORE STAR-RATING SETUP
+---------------------------
+The 1–5 star rating feature writes each user's rating to:
+  notes/{noteId}/ratings/{userId}
+and updates ratingTotal/ratingCount on the parent note in one Firestore transaction.
+
+If the app shows a permission-denied error when saving a rating, publish the included
+firestore.rules file in Firebase Console:
+  1. Open Firebase Console and select this project.
+  2. Open Firestore Database > Rules.
+  3. Replace the rules with the contents of firestore.rules.
+  4. Click Publish.
+
+These rules allow public note reading, signed-in note creation, uploader-only note
+deletion, and signed-in users to create/update only their own 1–5 star rating.
+They allow authenticated clients to update only ratingTotal/ratingCount on a note.

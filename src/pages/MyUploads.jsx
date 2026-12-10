@@ -38,36 +38,36 @@ export default function MyUploads() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <header>
-        <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">YOUR CONTRIBUTIONS</p>
-        <h1 className="mt-2 text-3xl font-bold text-slate-900">My Uploads</h1>
-        <p className="mt-2 text-slate-500">Manage the notes you have shared.</p>
+        <p className="text-sm font-semibold uppercase tracking-wider text-[#8dbdff]">YOUR CONTRIBUTIONS</p>
+        <h1 className="mt-2 text-3xl font-bold text-[#e5f0ff]">My Uploads</h1>
+        <p className="mt-2 text-[#91afd2]">Manage the notes you have shared.</p>
       </header>
-      {message && <p role="status" className="rounded-xl bg-indigo-50 px-4 py-3 text-sm text-indigo-700">{message}</p>}
+      {message && <p role="status" className="rounded-xl bg-[#17385e] px-4 py-3 text-sm text-[#a5ccff]">{message}</p>}
       {loading ? (
-        <div className="rounded-2xl bg-white p-8 text-slate-500 shadow-sm">Loading your notes...</div>
+        <div className="rounded-2xl bg-[#102744] p-8 text-[#91afd2] shadow-sm">Loading your notes...</div>
       ) : notes.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <FileText className="mx-auto text-slate-300" size={40} />
-          <h2 className="mt-3 font-semibold text-slate-800">No uploads yet</h2>
-          <p className="mt-1 text-sm text-slate-500">Your published notes will appear here.</p>
+        <div className="rounded-2xl border border-dashed border-[#315477] bg-[#102744] p-12 text-center">
+          <FileText className="mx-auto text-[#7899bf]" size={40} />
+          <h2 className="mt-3 font-semibold text-[#d7e8ff]">No uploads yet</h2>
+          <p className="mt-1 text-sm text-[#91afd2]">Your published notes will appear here.</p>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {notes.map((note) => (
-            <article key={note.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <article key={note.id} className="rounded-2xl border border-[#244568] bg-[#102744] p-5 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="rounded-xl bg-indigo-50 p-3 text-indigo-600"><FileText size={22} /></div>
+                <div className="rounded-xl bg-[#17385e] p-3 text-[#8dbdff]"><FileText size={22} /></div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-bold text-slate-900">{note.title}</h2>
-                  <p className="mt-1 text-sm text-slate-500">{note.subject} · Semester {note.semester}</p>
-                  <p className="mt-1 text-xs text-slate-400">{note.department}</p>
+                  <h2 className="font-bold text-[#e5f0ff]">{note.title}</h2>
+                  <p className="mt-1 text-sm text-[#91afd2]">{note.subject} · Semester {note.semester}</p>
+                  <p className="mt-1 text-xs text-[#7899bf]">{note.department}</p>
                 </div>
               </div>
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                <a href={note.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:underline">
+              <div className="mt-5 flex items-center justify-between border-t border-[#1a3556] pt-4">
+                <a href={note.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-[#8dbdff] hover:underline">
                   View PDF <ExternalLink size={15} />
                 </a>
-                <button type="button" onClick={() => handleDelete(note.id)} className="inline-flex items-center gap-2 text-sm font-semibold text-red-600 hover:text-red-700">
+                <button type="button" onClick={() => handleDelete(note.id)} className="inline-flex items-center gap-2 text-sm font-semibold text-[#9bc8ff] hover:text-[#bddaff]">
                   <Trash2 size={16} /> Delete
                 </button>
               </div>

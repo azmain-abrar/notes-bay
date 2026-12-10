@@ -29,29 +29,29 @@ export default function Bookmarks() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <header>
-        <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">SAVED MATERIALS</p>
-        <h1 className="mt-2 text-3xl font-bold text-slate-900">My Bookmarks</h1>
-        <p className="mt-2 text-slate-500">Notes you have saved for later.</p>
+        <p className="text-sm font-semibold uppercase tracking-wider text-[#8dbdff]">SAVED MATERIALS</p>
+        <h1 className="mt-2 text-3xl font-bold text-[#e5f0ff]">My Bookmarks</h1>
+        <p className="mt-2 text-[#91afd2]">Notes you have saved for later.</p>
       </header>
       {loading ? (
-        <div className="rounded-2xl bg-white p-8 text-slate-500 shadow-sm">Loading bookmarks...</div>
+        <div className="rounded-2xl bg-[#102744] p-8 text-[#91afd2] shadow-sm">Loading bookmarks...</div>
       ) : notes.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <Bookmark className="mx-auto text-slate-300" size={40} />
-          <h2 className="mt-3 font-semibold text-slate-800">No bookmarks yet</h2>
-          <p className="mt-1 text-sm text-slate-500">Save notes from Explore Notes to find them here.</p>
+        <div className="rounded-2xl border border-dashed border-[#315477] bg-[#102744] p-12 text-center">
+          <Bookmark className="mx-auto text-[#7899bf]" size={40} />
+          <h2 className="mt-3 font-semibold text-[#d7e8ff]">No bookmarks yet</h2>
+          <p className="mt-1 text-sm text-[#91afd2]">Save notes from Explore Notes to find them here.</p>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {notes.map((note) => (
-            <article key={note.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="font-bold text-slate-900">{note.title}</h2>
-              <p className="mt-1 text-sm text-slate-500">{note.subject} · Semester {note.semester}</p>
-              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                <a href={note.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:underline">
+            <article key={note.id} className="rounded-2xl border border-[#244568] bg-[#102744] p-5 shadow-sm">
+              <h2 className="font-bold text-[#e5f0ff]">{note.title}</h2>
+              <p className="mt-1 text-sm text-[#91afd2]">{note.subject} · Semester {note.semester}</p>
+              <div className="mt-5 flex items-center justify-between border-t border-[#1a3556] pt-4">
+                <a href={note.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-[#8dbdff] hover:underline">
                   View PDF <ExternalLink size={15} />
                 </a>
-                <button type="button" onClick={() => handleRemove(note.id)} className="inline-flex items-center gap-2 text-sm font-semibold text-red-600">
+                <button type="button" onClick={() => handleRemove(note.id)} className="inline-flex items-center gap-2 text-sm font-semibold text-[#9bc8ff]">
                   <Trash2 size={16} /> Remove
                 </button>
               </div>

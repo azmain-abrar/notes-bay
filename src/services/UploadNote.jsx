@@ -49,10 +49,10 @@ function UploadNote() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-100 p-6">
+    <main className="min-h-screen bg-[#0b203b] p-6">
       <form
         onSubmit={handleSubmit}
-        className="mx-auto max-w-xl space-y-4 rounded-xl bg-white p-6 shadow"
+        className="mx-auto max-w-xl space-y-4 rounded-xl bg-[#102744] p-6 shadow"
       >
         <h1 className="text-2xl font-bold">Upload Notes</h1>
 
@@ -68,7 +68,7 @@ function UploadNote() {
           />
         ))}
 
-        <button className="w-full rounded-lg bg-blue-600 p-3 text-white">
+        <button className="w-full rounded-lg bg-[#24558a] p-3 text-[#dceaff]">
           Upload Note
         </button>
 

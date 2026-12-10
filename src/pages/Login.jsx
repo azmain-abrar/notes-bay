@@ -23,7 +23,7 @@ export default function Login() {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-100">
+      <div className="flex min-h-screen items-center justify-center campus-dark-bg text-[#dceaff]">
         Loading...
       </div>
     );
@@ -81,19 +81,19 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl md:grid-cols-2">
+    <div className="flex min-h-screen items-center justify-center campus-dark-bg px-4 py-10">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-[#244568] bg-[#102744] shadow-xl md:grid-cols-2">
 
-        <section className="hidden flex-col justify-between bg-slate-900 p-12 text-white md:flex">
+        <section className="hidden flex-col justify-between bg-[#071a33] p-12 text-[#dceaff] md:flex">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-indigo-600 p-3">
+            <div className="rounded-xl bg-[#24558a] p-3">
               <GraduationCap size={29} />
             </div>
             <span className="text-2xl font-bold">NotesBay</span>
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-indigo-300">
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#9bc8ff]">
               Your Learning Space
             </p>
 
@@ -101,13 +101,13 @@ export default function Login() {
               Your learning journey starts here.
             </h1>
 
-            <p className="mt-5 max-w-sm leading-7 text-slate-400">
+            <p className="mt-5 max-w-sm leading-7 text-[#7899bf]">
               Explore study materials, share useful notes and keep your
               learning resources organized.
             </p>
           </div>
 
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[#91afd2]">
             Learn. Share. Grow.
           </p>
         </section>
@@ -115,19 +115,19 @@ export default function Login() {
         <section className="p-8 sm:p-12">
 
           <div className="mb-8 flex items-center gap-3 md:hidden">
-            <div className="rounded-xl bg-indigo-600 p-3 text-white">
+            <div className="rounded-xl bg-[#24558a] p-3 text-[#dceaff]">
               <GraduationCap size={27} />
             </div>
-            <span className="text-2xl font-bold text-slate-900">
+            <span className="text-2xl font-bold text-[#e5f0ff]">
               NotesBay
             </span>
           </div>
 
-          <h2 className="text-3xl font-bold text-slate-900">
+          <h2 className="text-3xl font-bold text-[#e5f0ff]">
             {isRegister ? "Create Account" : "Welcome back!"}
           </h2>
 
-          <p className="mt-2 text-slate-500">
+          <p className="mt-2 text-[#91afd2]">
             {isRegister
               ? "Create your NotesBay account to get started."
               : "Sign in to continue to your account."}
@@ -138,13 +138,13 @@ export default function Login() {
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block text-sm font-semibold text-slate-700"
+                className="mb-2 block text-sm font-semibold text-[#c9ddf7]"
               >
                 Email Address
               </label>
 
-              <div className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-50">
-                <Mail size={19} className="text-slate-400" />
+              <div className="flex items-center gap-3 rounded-xl border border-[#244568] px-4 transition focus-within:border-[#78b5ff] focus-within:ring-4 focus-within:ring-[#244568]">
+                <Mail size={19} className="text-[#7899bf]" />
 
                 <input
                   id="email"
@@ -154,7 +154,7 @@ export default function Login() {
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="Enter your email"
                   required
-                  className="w-full bg-transparent py-3.5 text-slate-800 outline-none"
+                  className="auth-input w-full bg-transparent py-3.5 text-[#d7e8ff] outline-none"
                 />
               </div>
             </div>
@@ -162,13 +162,13 @@ export default function Login() {
             <div>
               <label
                 htmlFor="password"
-                className="mb-2 block text-sm font-semibold text-slate-700"
+                className="mb-2 block text-sm font-semibold text-[#c9ddf7]"
               >
                 Password
               </label>
 
-              <div className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-50">
-                <Lock size={19} className="text-slate-400" />
+              <div className="flex items-center gap-3 rounded-xl border border-[#244568] px-4 transition focus-within:border-[#78b5ff] focus-within:ring-4 focus-within:ring-[#244568]">
+                <Lock size={19} className="text-[#7899bf]" />
 
                 <input
                   id="password"
@@ -181,13 +181,13 @@ export default function Login() {
                   placeholder="Enter your password"
                   minLength={6}
                   required
-                  className="w-full bg-transparent py-3.5 text-slate-800 outline-none"
+                  className="auth-input w-full bg-transparent py-3.5 text-[#d7e8ff] outline-none"
                 />
               </div>
             </div>
 
             {error && (
-              <p role="alert" className="text-sm text-red-600">
+              <p role="alert" className="text-sm text-[#9bc8ff]">
                 {error}
               </p>
             )}
@@ -195,7 +195,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-indigo-600 py-3.5 font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-[#24558a] py-3.5 font-semibold text-[#dceaff] transition hover:bg-[#1d4775] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading
                 ? "Please wait..."
@@ -205,7 +205,7 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-slate-600">
+          <p className="mt-5 text-center text-sm text-[#aec7e5]">
             {isRegister
               ? "Already have an account?"
               : "Don't have an account?"}
@@ -216,31 +216,31 @@ export default function Login() {
                 setIsRegister(!isRegister);
                 setError("");
               }}
-              className="ml-2 font-semibold text-indigo-600 hover:text-indigo-800"
+              className="ml-2 font-semibold text-[#8dbdff] hover:text-[#bddaff]"
             >
               {isRegister ? "Sign In" : "Create Account"}
             </button>
           </p>
 
           <div className="my-7 flex items-center gap-4">
-            <div className="h-px flex-1 bg-slate-200" />
-            <span className="text-xs font-medium text-slate-400">
+            <div className="h-px flex-1 bg-[#1b3b60]" />
+            <span className="text-xs font-medium text-[#7899bf]">
               OR CONTINUE WITH
             </span>
-            <div className="h-px flex-1 bg-slate-200" />
+            <div className="h-px flex-1 bg-[#1b3b60]" />
           </div>
 
           <button
             type="button"
             onClick={handleGoogleLogin}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 py-3.5 font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#244568] py-3.5 font-semibold text-[#c9ddf7] transition hover:bg-[#142f50] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <span className="text-xl font-bold text-blue-600">G</span>
+            <span className="text-xl font-bold text-[#8dbdff]">G</span>
             Continue with Google
           </button>
 
-          <p className="mt-8 text-center text-xs text-slate-400">
+          <p className="mt-8 text-center text-xs text-[#7899bf]">
             Secure authentication powered by Firebase.
           </p>
 

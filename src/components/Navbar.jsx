@@ -38,7 +38,7 @@ export default function Navbar() {
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
-        className="fixed left-4 top-4 z-40 rounded-xl bg-slate-900 p-3 text-white shadow-lg lg:hidden"
+        className="fixed left-4 top-4 z-40 rounded-xl bg-[#071a33] p-3 text-[#dceaff] shadow-lg lg:hidden"
         aria-label="Open navigation menu"
       >
         <Menu size={21} />
@@ -48,28 +48,28 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-slate-950/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#031126]/85 lg:hidden"
           aria-label="Close navigation overlay"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-slate-900 transition-transform duration-300 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-[#071a33] transition-transform duration-300 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         } lg:translate-x-0`}
       >
         <div className="flex items-center gap-3 px-6 py-7">
-          <div className="rounded-xl bg-indigo-600 p-2.5 text-white">
+          <div className="rounded-xl bg-[#24558a] p-2.5 text-[#dceaff]">
             <GraduationCap size={26} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white">NotesBay</h1>
-            <p className="text-xs text-slate-400">Your Learning Space</p>
+            <h1 className="text-xl font-bold text-[#dceaff]">NotesBay</h1>
+            <p className="text-xs text-[#7899bf]">Your Learning Space</p>
           </div>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="ml-auto text-slate-400 lg:hidden"
+            className="ml-auto text-[#7899bf] lg:hidden"
             aria-label="Close menu"
           >
             <X size={21} />
@@ -77,7 +77,7 @@ export default function Navbar() {
         </div>
 
         <div className="px-4">
-          <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-[#91afd2]">
             Menu
           </p>
           <nav className="space-y-1">
@@ -91,8 +91,8 @@ export default function Navbar() {
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
                       isActive
-                        ? "bg-indigo-600 text-white shadow-lg shadow-indigo-950/30"
-                        : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                        ? "bg-[#24558a] text-[#dceaff] shadow-lg shadow-indigo-950/30"
+                        : "text-[#7899bf] hover:bg-[#0d2542] hover:text-[#dceaff]"
                     }`
                   }
                 >
@@ -105,9 +105,9 @@ export default function Navbar() {
         </div>
 
         <div className="mt-auto px-4 pb-6">
-          <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800 p-4">
-            <p className="text-sm font-semibold text-white">Study smarter!</p>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+          <div className="mb-4 rounded-xl border border-[#294b70] bg-[#0d2542] p-4">
+            <p className="text-sm font-semibold text-[#dceaff]">Study smarter!</p>
+            <p className="mt-1 text-xs leading-5 text-[#7899bf]">
               Share knowledge and learn together.
             </p>
           </div>
@@ -115,7 +115,7 @@ export default function Navbar() {
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-400 transition hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50"
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#7899bf] transition hover:bg-[#542f46] hover:text-[#bddaff] disabled:opacity-50"
           >
             <LogOut size={19} />
             {loggingOut ? "Logging out..." : "Logout"}

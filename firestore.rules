@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /notes/{noteId} {
+      // Notes can be browsed without changing the existing Explore experience.
+      allow read: if true;
+
+      // Keep note creation available to signed-in uploaders.
+      allow create: if request.auth != null;
+
+      // A signed-in user may update only the aggregate rating fields.
+      // Other note fields remain protected from edits through this rule.
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['ratingTotal', 'ratingCount'])
+        && request.resource.data.ratingTotal is int
+        && request.resource.data.ratingCount is int
+        && request.resource.data.ratingTotal >= 0
+        && request.resource.data.ratingCount >= 0
+        && request.resource.data.ratingTotal <= request.resource.data.ratingCount * 5;
+
+      // Only the uploader can delete their own note.
+      allow delete: if request.auth != null
+        && resource.data.uploaderId == request.auth.uid;
+
+      match /ratings/{userId} {
+        // Users can read only their own rating document.
+        allow read: if request.auth != null
+          && request.auth.uid == userId;
+
+        // Each signed-in user can create/update only their own 1–5 star rating.
+        allow create, update: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly(['value', 'userId'])
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.value is int
+          && request.resource.data.value >= 1
+          && request.resource.data.value <= 5;
+
+        allow delete: if false;
+      }
+    }
+  }
+}
