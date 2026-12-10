@@ -23,7 +23,7 @@ export default function Login() {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center campus-dark-bg text-[#dceaff]">
+      <div className="flex min-h-screen items-center justify-center campus-dark-bg text-[#1d3257]">
         Loading...
       </div>
     );
@@ -82,7 +82,7 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen items-center justify-center campus-dark-bg px-4 py-10">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-[#244568] bg-[#102744] shadow-xl md:grid-cols-2">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-[#d5ddea] bg-[#ffffff] shadow-xl md:grid-cols-2">
 
         <section className="hidden flex-col justify-between bg-[#071a33] p-12 text-[#dceaff] md:flex">
           <div className="flex items-center gap-3">
@@ -115,19 +115,19 @@ export default function Login() {
         <section className="p-8 sm:p-12">
 
           <div className="mb-8 flex items-center gap-3 md:hidden">
-            <div className="rounded-xl bg-[#24558a] p-3 text-[#dceaff]">
+            <div className="rounded-xl bg-[#1a3a6b] p-3 text-white">
               <GraduationCap size={27} />
             </div>
-            <span className="text-2xl font-bold text-[#e5f0ff]">
+            <span className="text-2xl font-bold text-[#12274a]">
               NotesBay
             </span>
           </div>
 
-          <h2 className="text-3xl font-bold text-[#e5f0ff]">
+          <h2 className="text-3xl font-bold text-[#12274a]">
             {isRegister ? "Create Account" : "Welcome back!"}
           </h2>
 
-          <p className="mt-2 text-[#91afd2]">
+          <p className="mt-2 text-[#4b5f80]">
             {isRegister
               ? "Create your NotesBay account to get started."
               : "Sign in to continue to your account."}
@@ -138,13 +138,13 @@ export default function Login() {
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block text-sm font-semibold text-[#c9ddf7]"
+                className="mb-2 block text-sm font-semibold text-[#26406b]"
               >
                 Email Address
               </label>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#244568] px-4 transition focus-within:border-[#78b5ff] focus-within:ring-4 focus-within:ring-[#244568]">
-                <Mail size={19} className="text-[#7899bf]" />
+              <div className="flex items-center gap-3 rounded-xl border border-[#d5ddea] px-4 transition focus-within:border-[#2f6bc0] focus-within:ring-4 focus-within:ring-[#d5ddea]">
+                <Mail size={19} className="text-[#63769a]" />
 
                 <input
                   id="email"
@@ -154,7 +154,7 @@ export default function Login() {
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="Enter your email"
                   required
-                  className="auth-input w-full bg-transparent py-3.5 text-[#d7e8ff] outline-none"
+                  className="auth-input w-full bg-transparent py-3.5 text-[#1d3257] outline-none"
                 />
               </div>
             </div>
@@ -162,13 +162,13 @@ export default function Login() {
             <div>
               <label
                 htmlFor="password"
-                className="mb-2 block text-sm font-semibold text-[#c9ddf7]"
+                className="mb-2 block text-sm font-semibold text-[#26406b]"
               >
                 Password
               </label>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#244568] px-4 transition focus-within:border-[#78b5ff] focus-within:ring-4 focus-within:ring-[#244568]">
-                <Lock size={19} className="text-[#7899bf]" />
+              <div className="flex items-center gap-3 rounded-xl border border-[#d5ddea] px-4 transition focus-within:border-[#2f6bc0] focus-within:ring-4 focus-within:ring-[#d5ddea]">
+                <Lock size={19} className="text-[#63769a]" />
 
                 <input
                   id="password"
@@ -181,13 +181,13 @@ export default function Login() {
                   placeholder="Enter your password"
                   minLength={6}
                   required
-                  className="auth-input w-full bg-transparent py-3.5 text-[#d7e8ff] outline-none"
+                  className="auth-input w-full bg-transparent py-3.5 text-[#1d3257] outline-none"
                 />
               </div>
             </div>
 
             {error && (
-              <p role="alert" className="text-sm text-[#9bc8ff]">
+              <p role="alert" className="text-sm text-[#1f4f94]">
                 {error}
               </p>
             )}
@@ -195,7 +195,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#24558a] py-3.5 font-semibold text-[#dceaff] transition hover:bg-[#1d4775] disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-[#1a3a6b] py-3.5 font-semibold text-white transition hover:bg-[#12294f] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading
                 ? "Please wait..."
@@ -205,7 +205,7 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-[#aec7e5]">
+          <p className="mt-5 text-center text-sm text-[#4b5f80]">
             {isRegister
               ? "Already have an account?"
               : "Don't have an account?"}
@@ -216,31 +216,31 @@ export default function Login() {
                 setIsRegister(!isRegister);
                 setError("");
               }}
-              className="ml-2 font-semibold text-[#8dbdff] hover:text-[#bddaff]"
+              className="ml-2 font-semibold text-[#1f4f94] hover:text-[#12356b]"
             >
               {isRegister ? "Sign In" : "Create Account"}
             </button>
           </p>
 
           <div className="my-7 flex items-center gap-4">
-            <div className="h-px flex-1 bg-[#1b3b60]" />
-            <span className="text-xs font-medium text-[#7899bf]">
+            <div className="h-px flex-1 bg-[#e2e8f2]" />
+            <span className="text-xs font-medium text-[#63769a]">
               OR CONTINUE WITH
             </span>
-            <div className="h-px flex-1 bg-[#1b3b60]" />
+            <div className="h-px flex-1 bg-[#e2e8f2]" />
           </div>
 
           <button
             type="button"
             onClick={handleGoogleLogin}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#244568] py-3.5 font-semibold text-[#c9ddf7] transition hover:bg-[#142f50] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#d5ddea] py-3.5 font-semibold text-[#26406b] transition hover:bg-[#eef3fa] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <span className="text-xl font-bold text-[#8dbdff]">G</span>
+            <span className="text-xl font-bold text-[#1f4f94]">G</span>
             Continue with Google
           </button>
 
-          <p className="mt-8 text-center text-xs text-[#7899bf]">
+          <p className="mt-8 text-center text-xs text-[#63769a]">
             Secure authentication powered by Firebase.
           </p>
 

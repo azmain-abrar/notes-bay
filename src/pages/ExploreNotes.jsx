@@ -114,55 +114,55 @@ export default function ExploreNotes() {
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <header>
-        <p className="text-sm font-semibold uppercase tracking-wider text-[#8dbdff]">NOTES LIBRARY</p>
-        <h1 className="mt-2 text-3xl font-bold text-[#e5f0ff]">Explore Notes</h1>
-        <p className="mt-2 text-[#91afd2]">Search and discover study materials shared by students.</p>
+        <p className="text-sm font-semibold uppercase tracking-wider text-[#1f4f94]">NOTES LIBRARY</p>
+        <h1 className="mt-2 text-3xl font-bold text-[#12274a]">Explore Notes</h1>
+        <p className="mt-2 text-[#4b5f80]">Search and discover study materials shared by students.</p>
       </header>
 
-      <div className="grid gap-3 rounded-2xl border border-[#244568] bg-[#102744] p-4 shadow-sm md:grid-cols-[1fr_190px_190px]">
-        <div className="flex items-center gap-3 rounded-xl border border-[#244568] px-4">
-          <Search size={19} className="text-[#7899bf]" />
+      <div className="grid gap-3 rounded-2xl border border-[#d5ddea] bg-[#ffffff] p-4 shadow-sm md:grid-cols-[1fr_190px_190px]">
+        <div className="flex items-center gap-3 rounded-xl border border-[#d5ddea] px-4">
+          <Search size={19} className="text-[#63769a]" />
           <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search title, subject or description..." className="search-input w-full bg-transparent py-3 outline-none" />
         </div>
-        <select value={semester} onChange={(event) => setSemester(event.target.value)} className="rounded-xl border border-[#244568] bg-[#102744] px-3 py-3 text-[#c9ddf7] outline-none focus:border-[#78b5ff]">
+        <select value={semester} onChange={(event) => setSemester(event.target.value)} className="rounded-xl border border-[#d5ddea] bg-[#ffffff] px-3 py-3 text-[#26406b] outline-none focus:border-[#2f6bc0]">
           <option value="">All semesters</option>
           {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={String(i + 1)}>Semester {i + 1}</option>)}
         </select>
-        <select value={department} onChange={(event) => setDepartment(event.target.value)} className="rounded-xl border border-[#244568] bg-[#102744] px-3 py-3 text-[#c9ddf7] outline-none focus:border-[#78b5ff]">
+        <select value={department} onChange={(event) => setDepartment(event.target.value)} className="rounded-xl border border-[#d5ddea] bg-[#ffffff] px-3 py-3 text-[#26406b] outline-none focus:border-[#2f6bc0]">
           <option value="">All departments</option>
           {departments.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
       </div>
 
-      {message && <p role="status" className="rounded-xl bg-[#17385e] px-4 py-3 text-sm text-[#a5ccff]">{message}</p>}
+      {message && <p role="status" className="rounded-xl bg-[#e7eef9] px-4 py-3 text-sm text-[#1f4f94]">{message}</p>}
 
       <div className="flex items-center justify-between">
-        <p className="text-sm text-[#91afd2]">{loading ? "Loading..." : `${filteredNotes.length} note(s) found`}</p>
+        <p className="text-sm text-[#4b5f80]">{loading ? "Loading..." : `${filteredNotes.length} note(s) found`}</p>
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-[#244568] bg-[#102744] p-8 text-center text-[#91afd2]">Loading notes...</div>
+        <div className="rounded-2xl border border-[#d5ddea] bg-[#ffffff] p-8 text-center text-[#4b5f80]">Loading notes...</div>
       ) : filteredNotes.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#315477] bg-[#102744] p-12 text-center">
-          <FileText className="mx-auto text-[#7899bf]" size={40} />
-          <h2 className="mt-3 font-semibold text-[#d7e8ff]">No notes found</h2>
-          <p className="mt-1 text-sm text-[#91afd2]">Try changing your search or filters.</p>
+        <div className="rounded-2xl border border-dashed border-[#b9c6da] bg-[#ffffff] p-12 text-center">
+          <FileText className="mx-auto text-[#63769a]" size={40} />
+          <h2 className="mt-3 font-semibold text-[#1d3257]">No notes found</h2>
+          <p className="mt-1 text-sm text-[#4b5f80]">Try changing your search or filters.</p>
         </div>
       ) : (
         <section className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {filteredNotes.map((note) => (
-            <article key={note.id} className="flex flex-col rounded-2xl border border-[#244568] bg-[#102744] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+            <article key={note.id} className="flex flex-col rounded-2xl border border-[#d5ddea] bg-[#ffffff] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
               <div className="mb-4 flex items-start justify-between">
-                <div className="rounded-xl bg-[#17385e] p-3 text-[#8dbdff]"><FileText size={23} /></div>
-                <span className="rounded-full bg-[#0b203b] px-3 py-1 text-xs font-medium text-[#aec7e5]">Semester {note.semester}</span>
+                <div className="rounded-xl bg-[#e7eef9] p-3 text-[#1f4f94]"><FileText size={23} /></div>
+                <span className="rounded-full bg-[#f4f7fb] px-3 py-1 text-xs font-medium text-[#4b5f80]">Semester {note.semester}</span>
               </div>
-              <h2 className="text-lg font-bold text-[#e5f0ff]">{note.title}</h2>
-              <p className="mt-1 text-sm font-medium text-[#8dbdff]">{note.subject}</p>
-              <p className="mt-3 text-sm text-[#91afd2]">Department: {note.department}</p>
-              <div className="mt-4 rounded-xl border border-[#244568] bg-[#0b203b] p-3">
+              <h2 className="text-lg font-bold text-[#12274a]">{note.title}</h2>
+              <p className="mt-1 text-sm font-medium text-[#1f4f94]">{note.subject}</p>
+              <p className="mt-3 text-sm text-[#4b5f80]">Department: {note.department}</p>
+              <div className="mt-4 rounded-xl border border-[#d5ddea] bg-[#f4f7fb] p-3">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm font-medium text-[#aec7e5]">Rate this note</span>
-                  <span className="text-xs text-[#7899bf]">
+                  <span className="text-sm font-medium text-[#4b5f80]">Rate this note</span>
+                  <span className="text-xs text-[#63769a]">
                     {Number(note.ratingCount || 0) > 0
                       ? `${(Number(note.ratingTotal || 0) / Number(note.ratingCount)).toFixed(1)} / 5 (${note.ratingCount})`
                       : "No ratings yet"}
@@ -179,7 +179,7 @@ export default function ExploreNotes() {
                         disabled={ratingInProgress === note.id}
                         aria-label={`${rating} star${rating === 1 ? "" : "s"}`}
                         aria-pressed={userRatings[note.id] === rating}
-                        className="rounded-md p-1 text-[#8dbdff] transition hover:bg-[#17385e] disabled:cursor-wait disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8dbdff]"
+                        className="rounded-md p-1 text-[#1f4f94] transition hover:bg-[#e7eef9] disabled:cursor-wait disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1f4f94]"
                       >
                         <Star size={20} fill={selected ? "currentColor" : "none"} />
                       </button>
@@ -187,26 +187,26 @@ export default function ExploreNotes() {
                   })}
                 </div>
                 <div className="mt-1 flex items-center justify-between gap-2">
-                  <p className="text-xs text-[#7899bf]">{userRatings[note.id] ? `Your rating: ${userRatings[note.id]} / 5` : "Choose 1–5 stars"}</p>
+                  <p className="text-xs text-[#63769a]">{userRatings[note.id] ? `Your rating: ${userRatings[note.id]} / 5` : "Choose 1–5 stars"}</p>
                   {userRatings[note.id] > 0 && (
                     <button
                       type="button"
                       onClick={() => handleRemoveRating(note)}
                       disabled={ratingInProgress === note.id}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#9bc8ff] hover:text-[#bddaff] disabled:cursor-wait disabled:opacity-50"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#1f4f94] hover:text-[#12356b] disabled:cursor-wait disabled:opacity-50"
                     >
                       <X size={13} /> Remove rating
                     </button>
                   )}
                 </div>
               </div>
-              {note.description && <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#aec7e5]">{note.description}</p>}
+              {note.description && <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#4b5f80]">{note.description}</p>}
               <div className="mt-auto flex flex-wrap gap-3 pt-6">
-                <a href={note.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#24558a] px-4 py-2.5 text-sm font-semibold text-[#dceaff] hover:bg-[#1d4775]">
+                <a href={note.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#1a3a6b] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#12294f]">
                   View PDF <ExternalLink size={15} />
                 </a>
                 {user?.uid && note.uploaderId === user.uid && (
-                  <button type="button" onClick={() => handleDeleteNote(note)} className="inline-flex items-center gap-2 rounded-lg border border-[#315477] px-4 py-2.5 text-sm font-semibold text-[#9bc8ff] hover:bg-[#17385e]">
+                  <button type="button" onClick={() => handleDeleteNote(note)} className="inline-flex items-center gap-2 rounded-lg border border-[#b9c6da] px-4 py-2.5 text-sm font-semibold text-[#1f4f94] hover:bg-[#e7eef9]">
                     <Trash2 size={15} /> Delete
                   </button>
                 )}

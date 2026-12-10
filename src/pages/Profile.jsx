@@ -7,36 +7,36 @@ export default function Profile() {
   return (
     <div className="mx-auto max-w-3xl">
       <header className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-wider text-[#8dbdff]">ACCOUNT</p>
-        <h1 className="mt-2 text-3xl font-bold text-[#e5f0ff]">My Profile</h1>
-        <p className="mt-2 text-[#91afd2]">Your signed-in account information.</p>
+        <p className="text-sm font-semibold uppercase tracking-wider text-[#1f4f94]">ACCOUNT</p>
+        <h1 className="mt-2 text-3xl font-bold text-[#12274a]">My Profile</h1>
+        <p className="mt-2 text-[#4b5f80]">Your signed-in account information.</p>
       </header>
 
-      <section className="rounded-2xl border border-[#244568] bg-[#102744] p-6 shadow-sm sm:p-8">
-        <div className="flex items-center gap-4 border-b border-[#1a3556] pb-6">
-          <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-[#17385e] text-[#8dbdff]">
+      <section className="rounded-2xl border border-[#d5ddea] bg-[#ffffff] p-6 shadow-sm sm:p-8">
+        <div className="flex items-center gap-4 border-b border-[#e2e8f2] pb-6">
+          <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-[#e7eef9] text-[#1f4f94]">
             <UserRound size={30} />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-[#e5f0ff]">{user?.displayName || "Student"}</h2>
-            <p className="text-sm text-[#91afd2]">NotesBay member</p>
+            <h2 className="text-xl font-bold text-[#12274a]">{user?.displayName || "Student"}</h2>
+            <p className="text-sm text-[#4b5f80]">NotesBay member</p>
           </div>
         </div>
 
         <div className="space-y-5 pt-6">
           <div>
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#7899bf]">Name</p>
-            <p className="font-medium text-[#d7e8ff]">{user?.displayName || "Not available"}</p>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#63769a]">Name</p>
+            <p className="font-medium text-[#1d3257]">{user?.displayName || "Not available"}</p>
           </div>
           <div>
-            <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7899bf]">
+            <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#63769a]">
               <Mail size={14} /> Email
             </p>
-            <p className="font-medium text-[#d7e8ff]">{user?.email || "Not available"}</p>
+            <p className="font-medium text-[#1d3257]">{user?.email || "Not available"}</p>
           </div>
           <div>
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#7899bf]">User ID</p>
-            <p className="break-all font-mono text-sm text-[#aec7e5]">{user?.uid}</p>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[#63769a]">User ID</p>
+            <p className="break-all font-mono text-sm text-[#4b5f80]">{user?.uid}</p>
           </div>
         </div>
       </section>
